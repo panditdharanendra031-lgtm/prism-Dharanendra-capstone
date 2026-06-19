@@ -1,0 +1,205 @@
+================================================================================
+PRISM STREAMLIT UI - QUICK START
+================================================================================
+
+STEP 1: VERIFY YOU'RE IN THE CORRECT DIRECTORY
+  Your location: C:\Users\vmuser\Documents\ClaudeTest\prism-capstone
+
+STEP 2: CHOOSE YOUR LAUNCH METHOD
+
+  METHOD A - Windows (Easiest)
+  ============================
+  Double-click the file: RUN_UI.bat
+
+  A command window will open and Streamlit will start automatically.
+  Browser will open to http://localhost:8501
+
+
+  METHOD B - Windows PowerShell
+  =============================
+  1. Open PowerShell
+  2. Navigate to: C:\Users\vmuser\Documents\ClaudeTest\prism-capstone
+  3. Run: .\RUN_UI.ps1
+
+  Browser will open to http://localhost:8501
+
+
+  METHOD C - Command Prompt
+  =========================
+  1. Open Command Prompt
+  2. Run these commands:
+     cd C:\Users\vmuser\Documents\ClaudeTest\prism-capstone\src
+     streamlit run streamlit_app.py
+
+  Then manually open browser to: http://localhost:8501
+
+
+  METHOD D - Python Direct
+  ========================
+  cd C:\Users\vmuser\Documents\ClaudeTest\prism-capstone
+  python launch_app.py
+
+  Browser will open to http://localhost:8501
+
+================================================================================
+STEP 3: WAIT FOR SERVER TO START
+
+You should see in terminal:
+  [OK] PrismConductor imported
+  [OK] Database module imported
+  [OK] Streamlit imported
+
+  Local URL: http://localhost:8501
+
+Wait 3-5 seconds for the server to fully start.
+
+================================================================================
+STEP 4: BROWSER OPENS AUTOMATICALLY
+
+If browser doesn't open:
+  - Manually type in address bar: http://localhost:8501
+  - Or use: http://127.0.0.1:8501
+
+You should see PRISM UI with 3 tabs:
+  - Query (submit questions)
+  - Database (explore employees)
+  - About (system information)
+
+================================================================================
+STEP 5: TRY A QUERY
+
+1. Click the "Query" tab (should be default)
+2. Type in text box: Tell me about Raghav Kumar
+3. Click button: 🔍 Submit Query
+4. Wait 2-3 seconds
+5. See response with employee information
+
+Example Response:
+
+  Employee Information:
+    - Name: Raghav Kumar
+    - Department: Engineering
+    - Location: Bangalore
+    - Email: raghav@company.com
+
+  Confidence: 0.86 (86%)
+  Agents Used: 1
+  Status: Success
+
+================================================================================
+STEP 6: EXPLORE OTHER FEATURES
+
+Database Tab:
+  - Search for employees
+  - View all cities
+  - See statistics charts
+
+About Tab:
+  - System overview
+  - Architecture diagram
+  - Feature list
+
+================================================================================
+STEP 7: STOP THE SERVER
+
+Press: Ctrl+C (in the terminal window)
+
+Command window will close or show:
+  Keyboard interrupt received. Exiting...
+
+================================================================================
+IF YOU GET CONNECTION ERROR
+================================================================================
+
+ERROR: "ERR_CONNECTION_REFUSED" or "Cannot connect to http://localhost:8501"
+
+SOLUTION:
+  1. Make sure terminal shows: "Local URL: http://localhost:8501"
+  2. Wait 5 seconds (server might be starting)
+  3. Try http://127.0.0.1:8501 instead
+  4. Check Ctrl+C didn't stop the server
+  5. Try a different port: streamlit run streamlit_app.py --server.port=8502
+     Then use: http://localhost:8502
+
+See TROUBLESHOOT.md for more detailed help.
+
+================================================================================
+SYSTEM COMPONENTS (What You're Seeing)
+================================================================================
+
+Query Tab Uses (6 Agents):
+  1. Employee Agent - HR Database (497 employees)
+  2. Location Agent - Geographic Data (12 cities)
+  3. Weather Agent - Current weather
+  4. News Agent - Article search
+  5. RAG Agent - Knowledge base
+  6. Tavily Agent - Real-time web search (optional)
+
+Quality Checks:
+  - InputRelevanceCritic: Validates your question
+  - GroundednessCritic: Scores response confidence
+  - HumanApprovalAgent: Optional review
+
+Database (497 Employees):
+  - Bangalore, Mumbai, Delhi (India)
+  - San Francisco, New York, Austin (USA)
+  - London (UK)
+  - Berlin (Germany)
+  - Paris (France)
+  - Tokyo (Japan)
+  - Singapore (Singapore)
+  - Sydney (Australia)
+
+================================================================================
+EXAMPLE QUERIES TO TRY
+================================================================================
+
+"Tell me about Raghav Kumar"
+"Show employees in Engineering"
+"What's the weather in Paris?"
+"List all employees in Bangalore"
+"What cities do we have?"
+"Show me department statistics"
+"Search for latest Python news"
+
+================================================================================
+SUCCESS INDICATORS
+================================================================================
+
+You'll know it's working when:
+  ✓ Terminal shows: "Local URL: http://localhost:8501"
+  ✓ Browser opens to that URL
+  ✓ You see 3 tabs: Query, Database, About
+  ✓ You can type in the query box
+  ✓ Submit button is clickable
+  ✓ Response appears within 3-5 seconds
+  ✓ Confidence score is shown (0-100%)
+  ✓ Execution trace is visible
+
+================================================================================
+FILES AVAILABLE
+================================================================================
+
+For help:
+  - TROUBLESHOOT.md  (Connection errors & detailed help)
+  - README_LAUNCH.md (System overview)
+  - STREAMLIT_SETUP.md (Detailed setup)
+  - START_HERE.md    (Quick start guide)
+
+For launching:
+  - RUN_UI.bat (Windows - double-click)
+  - RUN_UI.ps1 (Windows PowerShell)
+  - launch_app.py (Python launcher)
+  - run_streamlit.sh (Linux/Mac)
+
+================================================================================
+YOU'RE ALL SET!
+================================================================================
+
+Choose a launch method from STEP 2 and start PRISM!
+
+Questions? Check TROUBLESHOOT.md or README_LAUNCH.md
+
+Enjoy PRISM! 🤖
+
+================================================================================

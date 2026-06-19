@@ -1,0 +1,67 @@
+{
+  "model": "claude-opus-4-8",
+  "system_prompt": "You are an AI assistant helping with the PRISM multi-agent system. Provide clear, technical guidance. Reference CLAUDE.md for project context.",
+  "tools": [
+    {
+      "name": "employee_lookup",
+      "description": "Query HR database for employee information",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "employee_name": {
+            "type": "string",
+            "description": "Employee name to search"
+          }
+        }
+      }
+    },
+    {
+      "name": "location_lookup",
+      "description": "Resolve location names to geographic coordinates",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "location_name": {
+            "type": "string",
+            "description": "Location name"
+          }
+        }
+      }
+    },
+    {
+      "name": "weather_lookup",
+      "description": "Fetch weather for coordinates",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "latitude": {
+            "type": "number"
+          },
+          "longitude": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "name": "news_search",
+      "description": "Search news articles",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ],
+  "hooks": {
+    "onSave": "python src/main.py --demo",
+    "onTest": "python -m pytest tests/",
+    "onDeploy": "python src/setup_production.py"
+  }
+}

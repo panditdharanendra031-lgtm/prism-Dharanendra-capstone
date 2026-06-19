@@ -1,0 +1,34 @@
+{
+  "status": "synthesis_failed",
+  "reason": "All specialist agents failed",
+  "execution_log": [
+    [
+      "InputRelevanceCritic",
+      {
+        "agent_name": "InputRelevanceCritic",
+        "success": true,
+        "data": {
+          "query": "Tell me about Priya Sharma",
+          "valid": true,
+          "reason": "Query is valid and relevant"
+        },
+        "reasoning": "Query is valid and relevant",
+        "confidence": 0.9,
+        "raw_response": null
+      }
+    ],
+    [
+      "SynthesisAgent",
+      {
+        "agent_name": "SynthesisAgent",
+        "success": false,
+        "data": {
+          "error": "No successful agent results to synthesize"
+        },
+        "reasoning": "All specialist agents failed",
+        "confidence": 0.0,
+        "raw_response": null
+      }
+    ]
+  ]
+}

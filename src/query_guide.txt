@@ -1,0 +1,164 @@
+================================================================================
+PRISM DATABASE - QUICK QUERY GUIDE (497 Employees, 12 Cities)
+================================================================================
+
+RUNNING QUERIES
+================================================================================
+
+Interactive Mode (best for exploration):
+  python main.py --interactive
+
+Single Query:
+  python main.py --query "Your question here"
+
+Demo Mode (5 sample scenarios):
+  python main.py --demo
+
+================================================================================
+SAMPLE QUERIES YOU CAN TRY
+================================================================================
+
+1. EMPLOYEE INFORMATION
+   - "Tell me about John Smith"
+   - "Who works in Bangalore?"
+   - "Find employees in the Engineering department"
+
+2. MULTI-LOCATION QUERIES
+   - "What's the weather in Paris?"
+   - "What's the weather where Sarah Johnson works?"
+   - "Show me employees in Tokyo and their departments"
+
+3. DEPARTMENT QUERIES
+   - "How many people work in Support?"
+   - "Show me Finance department employees"
+   - "List all DevOps engineers"
+
+4. LOCATION QUERIES
+   - "What cities do we have offices in?"
+   - "Show employees in Sydney"
+   - "List all US-based employees"
+
+5. NEWS & INFORMATION
+   - "What news is there about cinema?"
+   - "What's the latest tech news?"
+
+6. GENDER STATISTICS
+   - "How many male employees do we have?"
+   - "Show gender distribution"
+
+================================================================================
+DATABASE STATISTICS
+================================================================================
+
+Total Employees:      497
+Total Cities:         12
+Total Departments:    10
+
+Male:    238 (47.9%)
+Female:  259 (52.1%)
+
+Cities (Top 5):
+  1. Bangalore         45 employees
+  2. San Francisco     44 employees
+  3. Paris             44 employees
+  4. Berlin            44 employees
+  5. Tokyo             43 employees
+
+Departments (Top 5):
+  1. Support           60 employees
+  2. DevOps            59 employees
+  3. Engineering       56 employees
+  4. HR                55 employees
+  5. Finance           54 employees
+
+Cities by Region:
+  - India:            3 cities, 117 employees
+  - USA:              3 cities, 121 employees
+  - Europe:           4 cities, 131 employees
+  - Asia-Pacific:     3 cities, 128 employees
+
+================================================================================
+DIRECT DATABASE QUERIES (SQLite)
+================================================================================
+
+# Count employees by city
+sqlite3 data/employees.db "SELECT location, COUNT(*) FROM employees GROUP BY location ORDER BY COUNT(*)DESC"
+
+# Show all departments
+sqlite3 data/employees.db "SELECT DISTINCT department FROM employees ORDER BY department"
+
+# List 5 random employees
+sqlite3 data/employees.db "SELECT name, department, location FROM employees ORDER BY RANDOM() LIMIT 5"
+
+# Gender statistics
+sqlite3 data/employees.db "SELECT gender, COUNT(*) FROM employees GROUP BY gender"
+
+# All locations with coordinates
+sqlite3 data/employees.db "SELECT location_name, latitude, longitude, region FROM locations ORDER BY region"
+
+# Employees with managers
+sqlite3 data/employees.db "SELECT COUNT(*) FROM employees WHERE manager_id IS NOT NULL"
+
+# Department distribution
+sqlite3 data/employees.db "SELECT department, COUNT(*) as count FROM employees GROUP BY department ORDER BY count DESC"
+
+================================================================================
+PYTHON API QUERIES
+================================================================================
+
+# Quick lookup from Python:
+python -c "
+from database import get_employee_by_name, get_location_coords
+emp = get_employee_by_name('John')
+print(emp)
+"
+
+# List all employees:
+python -c "
+from database import list_all_employees
+for emp in list_all_employees()[:10]:
+    print(emp)
+"
+
+================================================================================
+PRISM SYSTEM CAPABILITIES
+================================================================================
+
+The PRISM system now supports querying:
+  - 497 employees by name, department, location
+  - 12 cities with geographic coordinates
+  - 10 departments (Engineering, Product, Sales, etc.)
+  - Employee location information
+  - Weather data for all 12 cities
+  - News and information search
+  - Document search via RAG
+
+All queries are processed through:
+  1. InputRelevanceCritic (validates query)
+  2. PrismConductor (routes to agents)
+  3. SpecialistAgents (execute queries)
+  4. SynthesisAgent (combines results)
+  5. GroundednessCritic (validates response)
+
+================================================================================
+TIPS & TROUBLESHOOTING
+================================================================================
+
+Q: How do I search for a specific employee?
+A: Use: python main.py --query "Tell me about [Name]"
+
+Q: Can I get weather for multiple cities?
+A: Yes: python main.py --query "What's the weather in Paris and Tokyo?"
+
+Q: How do I see all employees in a department?
+A: Try: python main.py --query "List all employees in Engineering"
+
+Q: The system says it can't find someone - why?
+A: Names might be slightly different. Try a partial name:
+   "Tell me about John" instead of "Tell me about John Quincy Smith"
+
+Q: How do I get raw database access?
+A: Use SQLite directly:
+   sqlite3 data/employees.db
+
+================================================================================

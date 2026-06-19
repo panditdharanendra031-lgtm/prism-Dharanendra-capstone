@@ -1,0 +1,45 @@
+{
+  "status": "synthesis_failed",
+  "reason": "All specialist agents failed",
+  "execution_log": [
+    [
+      "InputRelevanceCritic",
+      {
+        "agent_name": "InputRelevanceCritic",
+        "success": true,
+        "data": {
+          "query": "What's the weather in San Francisco?",
+          "valid": true,
+          "reason": "Query is valid and relevant"
+        },
+        "reasoning": "Query is valid and relevant",
+        "confidence": 0.9,
+        "raw_response": null
+      }
+    ],
+    [
+      "weather",
+      {
+        "agent_name": "WeatherAgent",
+        "success": false,
+        "data": null,
+        "reasoning": "Need either location name or coordinates to fetch weather",
+        "confidence": 0.0,
+        "raw_response": null
+      }
+    ],
+    [
+      "SynthesisAgent",
+      {
+        "agent_name": "SynthesisAgent",
+        "success": false,
+        "data": {
+          "error": "No successful agent results to synthesize"
+        },
+        "reasoning": "All specialist agents failed",
+        "confidence": 0.0,
+        "raw_response": null
+      }
+    ]
+  ]
+}

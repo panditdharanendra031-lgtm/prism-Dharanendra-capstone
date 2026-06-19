@@ -1,0 +1,45 @@
+{
+  "status": "synthesis_failed",
+  "reason": "All specialist agents failed",
+  "execution_log": [
+    [
+      "InputRelevanceCritic",
+      {
+        "agent_name": "InputRelevanceCritic",
+        "success": true,
+        "data": {
+          "query": "What are the remote work guidelines?",
+          "valid": true,
+          "reason": "Query is valid and relevant"
+        },
+        "reasoning": "Query is valid and relevant",
+        "confidence": 0.9,
+        "raw_response": null
+      }
+    ],
+    [
+      "rag",
+      {
+        "agent_name": "RAGAgent",
+        "success": false,
+        "data": null,
+        "reasoning": "No relevant documents found for query",
+        "confidence": 0.5,
+        "raw_response": null
+      }
+    ],
+    [
+      "SynthesisAgent",
+      {
+        "agent_name": "SynthesisAgent",
+        "success": false,
+        "data": {
+          "error": "No successful agent results to synthesize"
+        },
+        "reasoning": "All specialist agents failed",
+        "confidence": 0.0,
+        "raw_response": null
+      }
+    ]
+  ]
+}

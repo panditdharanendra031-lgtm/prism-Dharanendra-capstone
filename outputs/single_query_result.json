@@ -1,0 +1,140 @@
+{
+  "status": "success",
+  "query": "What's the weather where Raghav Kumar works?",
+  "response": "**Employee Information:**\n  - Name: Raghav Singh\n  - Department: HR\n  - Location: Bangalore\n  - Email: raghav.singh@company.com\n  - Phone: +91-9107818498",
+  "confidence": 0.8583333333333333,
+  "execution_log": [
+    [
+      "InputRelevanceCritic",
+      {
+        "agent_name": "InputRelevanceCritic",
+        "success": true,
+        "data": {
+          "query": "What's the weather where Raghav Kumar works?",
+          "valid": true,
+          "reason": "Query is valid and relevant"
+        },
+        "reasoning": "Query is valid and relevant",
+        "confidence": 0.9,
+        "raw_response": null
+      }
+    ],
+    [
+      "weather",
+      {
+        "agent_name": "WeatherAgent",
+        "success": false,
+        "data": null,
+        "reasoning": "Need either location name or coordinates to fetch weather",
+        "confidence": 0.0,
+        "raw_response": null
+      }
+    ],
+    [
+      "employee",
+      {
+        "agent_name": "EmployeeAgent",
+        "success": true,
+        "data": {
+          "id": 24,
+          "name": "Raghav Singh",
+          "department": "HR",
+          "location": "Bangalore",
+          "manager_id": null,
+          "email": "raghav.singh@company.com",
+          "phone": "+91-9107818498"
+        },
+        "reasoning": "Successfully found employee Raghav Singh",
+        "confidence": 0.95,
+        "raw_response": null
+      }
+    ],
+    [
+      "location",
+      {
+        "agent_name": "LocationAgent",
+        "success": true,
+        "data": {
+          "location": "Bangalore",
+          "latitude": 12.9716,
+          "longitude": 77.5946,
+          "region": "India"
+        },
+        "reasoning": "Successfully resolved location Bangalore",
+        "confidence": 0.95,
+        "raw_response": null
+      }
+    ],
+    [
+      "SynthesisAgent",
+      {
+        "agent_name": "SynthesisAgent",
+        "success": true,
+        "data": {
+          "synthesized_response": "**Employee Information:**\n  - Name: Raghav Singh\n  - Department: HR\n  - Location: Bangalore\n  - Email: raghav.singh@company.com\n  - Phone: +91-9107818498",
+          "original_query": "What's the weather where Raghav Kumar works?",
+          "agent_results": {
+            "weather": {
+              "agent_name": "WeatherAgent",
+              "success": false,
+              "data": null,
+              "reasoning": "Need either location name or coordinates to fetch weather",
+              "confidence": 0.0,
+              "raw_response": null
+            },
+            "employee": {
+              "agent_name": "EmployeeAgent",
+              "success": true,
+              "data": {
+                "id": 24,
+                "name": "Raghav Singh",
+                "department": "HR",
+                "location": "Bangalore",
+                "manager_id": null,
+                "email": "raghav.singh@company.com",
+                "phone": "+91-9107818498"
+              },
+              "reasoning": "Successfully found employee Raghav Singh",
+              "confidence": 0.95,
+              "raw_response": null
+            },
+            "location": {
+              "agent_name": "LocationAgent",
+              "success": true,
+              "data": {
+                "location": "Bangalore",
+                "latitude": 12.9716,
+                "longitude": 77.5946,
+                "region": "India"
+              },
+              "reasoning": "Successfully resolved location Bangalore",
+              "confidence": 0.95,
+              "raw_response": null
+            }
+          }
+        },
+        "reasoning": "Successfully synthesized results from specialist agents",
+        "confidence": 0.95,
+        "raw_response": null
+      }
+    ],
+    [
+      "GroundednessCritic",
+      {
+        "agent_name": "GroundednessCritic",
+        "success": true,
+        "data": {
+          "is_grounded": true,
+          "needs_human_approval": false,
+          "confidence": 0.8583333333333333,
+          "reasoning": "Response is well-grounded in agent data (confidence: 0.86)",
+          "threshold": 0.8,
+          "fallback_threshold": 0.7
+        },
+        "reasoning": "Response is well-grounded in agent data (confidence: 0.86)",
+        "confidence": 0.8583333333333333,
+        "raw_response": null
+      }
+    ]
+  ]
+}
